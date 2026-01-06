@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#8b0000,#ff1e56);
+color:white;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.container{
+background:rgba(255,255,255,0.15);
+padding:25px;
+border-radius:22px;
+width:90%;
+max-width:360px;
+box-shadow:0 20px 45px rgba(0,0,0,.5);
+animation:fadeIn .8s ease;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.9)}
+to{opacity:1;transform:scale(1)}
+}
+/* Yes please pulse animation */
+#start button {
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% {transform: scale(1);}
+  50% {transform: scale(1.1);}
+}
+
+/* icon buttons */
+button.icon{
+font-size:50px;
+padding:20px;
+width:80px;
+height:80px;
+border-radius:50%;
+margin:15px;
+background:white;
+color:#b00020;
+border:none;
+cursor:pointer;
+transition:transform 0.2s;
+animation: bounce 2s infinite;
+}
+button.icon:hover{transform:scale(1.2);}
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.hidden{display:none;}
+.heart{
+position:absolute;
+bottom:-20px;
+animation:floatUp linear infinite;
+opacity:.7;
+}
+@keyframes floatUp{
+from{transform:translateY(0)}
+to{transform:translateY(-120vh)}
+}
+.countdown{display:flex;justify-content:space-between;margin:15px 0}
+.time-box{
+background:rgba(255,255,255,.25);
+width:23%;
+border-radius:14px;
+padding:10px;
+}
+.time-box span{font-size:20px;font-weight:bold}
+.explosion{
+position:absolute;
+font-size:24px;
+animation:explode 1.2s ease forwards;
+}
+@keyframes explode{
+from{opacity:1;transform:scale(1)}
+to{opacity:0;transform:translateY(-150px) scale(2)}
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="https://cdn.pixabay.com/audio/2022/10/30/audio_5a4cdbed28.mp3" loop></audio>
+
+<script>
+const targetDate=new Date("2026-02-14T00:00:00");
+
+/* floating hearts */
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*18+14)+"px";
+h.style.animationDuration=(Math.random()*4+4)+"s";
+document.body.appendChild(h);
+}
+
+/* countdown */
+let unlocked=false;
+function updateCountdown(){
+const now=new Date();
+const diff=targetDate-now;
+if(diff<=0 && !unlocked){unlockSurprise();return;}
+document.getElementById("days").innerText=Math.floor(diff/86400000);
+document.getElementById("hours").innerText=Math.floor(diff/3600000)%24;
+document.getElementById("minutes").innerText=Math.floor(diff/60000)%60;
+document.getElementById("seconds").innerText=Math.floor(diff/1000)%60;
+}
+setInterval(updateCountdown,1000);
+
+/* explosion */
+function explode(){
+for(let i=0;i<30;i++){
+let e=document.createElement("div");
+e.className="explosion";
+e.innerHTML="💖";
+e.style.left="50%";
+e.style.top="50%";
+e.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),1200);
+}
+}
+
+function unlockSurprise(){
+unlocked=true;
+explode();
+document.getElementById("countdown").innerHTML="💖 It’s finally time 💖";
+document.getElementById("secret").classList.remove("hidden");
+}
+
+/* navigation */
+function hideAll(){document.querySelectorAll(".container").forEach(c=>c.classList.add("hidden"))}
+function showOptions(){hideAll();iconsScreen.classList.remove("hidden");document.getElementById("music").play();}
+function showLoveJar(){hideAll();loveJar.classList.remove("hidden")}
+function showLetter(){hideAll();letter.classList.remove("hidden")}
+function openSong(){window.open("https://youtu.be/CaQKtZQCLBY?si=mA3iR0JPEVruBd9D","_blank")}
+function goBack(){hideAll();iconsScreen.classList.remove("hidden")}
+</script>
+
+<!-- START SCREEN -->
+<div class="container" id="start">
+<h1>Hi love ❤️</h1>
+<p>Do you want to see the little gift?</p>
+<button onclick="showOptions()">Yes please</button>
+</div>
+
+<!-- ICONS SCREEN -->
+<div class="container hidden" id="iconsScreen">
+<h2>Pick your surprise ❤️</h2>
+<div>
+<button class="icon" onclick="showLoveJar()">💖</button>
+<button class="icon" onclick="openSong()">🎸</button>
+<button class="icon" onclick="showLetter()">💌</button>
+</div>
+<div class="countdown" id="countdown">
+<div class="time-box"><span id="days">0</span>Days</div>
+<div class="time-box"><span id="hours">0</span>Hrs</div>
+<div class="time-box"><span id="minutes">0</span>Min</div>
+<div class="time-box"><span id="seconds">0</span>Sec</div>
+</div>
+
+<div id="secret" class="hidden">
+<p>🔓 Secret unlocked 😭❤️</p>
+<p><b>Vinson & Your Love</b><br>Forever isn’t long enough.</p>
+</div>
+</div>
+
+<!-- LOVE JAR -->
+<div class="container hidden" id="loveJar">
+<h2>Why I Love You 💕</h2>
+<p>
+You calm my soul ❤️<br><br>
+You feel like home<br><br>
+Your smile fixes everything<br><br>
+You make love easy<br><br>
+You are my favorite person
+</p>
+<button onclick="goBack()">Back</button>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="container hidden" id="letter">
+<h2>My Love 💌</h2>
+<p>
+Every second of this countdown<br>
+was a reminder that you are worth waiting for.<br><br>
+No matter where life takes us,<br>
+my heart already chose you ❤️
+</p>
+<button onclick="goBack()">Back</button>
+</div>
+
+</body>
+</html>
